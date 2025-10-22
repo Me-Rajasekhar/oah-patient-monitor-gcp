@@ -19,20 +19,15 @@ publisher = pubsub_v1.PublisherClient()
 topic_path = publisher.topic_path(PROJECT_ID, TOPIC_ID)
 
 # Generate list of patient IDs
-# patient_ids = [f"P{i:03d}" for i in range(1, PATIENT_COUNT + 1)]
-counter = 1
+patient_ids = [f"P{i:03d}" for i in range(1, PATIENT_COUNT + 1)]
 
 def generate_vitals():
     """Generate one patient vital record with a chance to inject errors."""
-    global counter
-    patient_id = f"P{counter:03d}"  
-    counter += 1 if counter < PATIENT_COUNT else 1 
-
     record = {
-        "patient_id": patient_id,
+        "patient_id": random.choice(patient_ids),
         "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "heart_rate": round(random.uniform(60, 120), 1),
-        "spo2": round(random.uniform(90, 100), 1),  # spo2 is the oxygen saturation level in blood
+        "spo2": round(random.uniform(90, 100), 1),
         "temperature": round(random.uniform(36.0, 39.0), 1),
         "bp_systolic": round(random.uniform(100, 140), 1),
         "bp_diastolic": round(random.uniform(60, 90), 1)
@@ -55,7 +50,7 @@ print("Starting patient vitals simulator with error injection... Press Ctrl+C to
 
 while True:
     vitals = generate_vitals()
-    message_json = json.dumps(vitals)   # converting dict to JSON string
+    message_json = json.dumps(vitals)
     publisher.publish(topic_path, message_json.encode("utf-8"))
     print(f"Published: {message_json}")
     time.sleep(STREAM_INTERVAL)

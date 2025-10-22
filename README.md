@@ -7,7 +7,10 @@
         - Dataflow
         - BigQuery
 4. create pub/sub 'topic' (push) and 'subscription'(pull) 
-5. assign a role 'pub/sub admin' to IAM service principal
-6.   
+5. create service account (or use default account) and ssign a role 'pub/sub admin', 'storage admin', 'dataflow admin', 'Editor', 'bigquery admin' to the IAM service principal
+6. create 'dataflow\streaming_medallion_pipeline.py' and '.env' file
+7. create bucket
+8. create dataset, and table in bigquery
+9. run commands in "commands.txt" file for installing dependencies etc.
 
 
