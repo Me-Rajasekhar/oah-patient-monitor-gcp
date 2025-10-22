@@ -1,3 +1,5 @@
+## Will upload more detailed instructions soon to this README page
+
 0. create gcp account and project inside GCP console
 1. create patient_vitals_simulator.py
 2. create .env file
